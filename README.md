@@ -44,20 +44,57 @@ Header:
 Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
- 
+ <img width="485" height="483" alt="image" src="https://github.com/user-attachments/assets/7c3478f3-08fc-4045-a13f-d85e868a78e1" />
+
 
 # CIRCUIT DIAGRAM:
- 
+ <img width="517" height="247" alt="image" src="https://github.com/user-attachments/assets/650b83f5-f072-4d0f-9296-4ef9ce6f0077" />
+
  
 # PROGRAM:
 ### ARDUINO PROGRAM
 
 ### KEIL 
+
+#include <lpc17xx.h> 
+#include "pwm.h" 
+#include "delay.h" 
+#define CYCLE_TIME 255
+int main() 
+{
+    int dutyCycle;
+    SystemInit();             
+    PWM_Init(CYCLE_TIME);    
+    PWM_Start(PWM_2|PWM_3|PWM_4|PWM_5); 
+    while(1)
+    {
+
+        for(dutyCycle=0;dutyCycle<CYCLE_TIME;dutyCycle++) /* Increase the Brightness of the Leds */
+        {
+            PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1
+            PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2
+            PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3
+            PWM_SetDutyCycle(PWM_5,dutyCycle);  //P2_4
+            DELAY_ms(500);
+        }
+
+        for(dutyCycle=CYCLE_TIME;dutyCycle>0;dutyCycle--) /* Decrease the Brightness of the Leds */
+        {
+            PWM_SetDutyCycle(PWM_1,dutyCycle);  //P2_0
+            PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1
+            PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2
+            PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3
+            DELAY_ms(500);
+        }
+    }    
  
 # Output:
+<img width="413" height="301" alt="image" src="https://github.com/user-attachments/assets/2bcfb704-6f14-4015-b0fe-895de394ee65" />
 
 
 
+RESULT:
+Thus a LED is interfaced with ARM LPC1768 microprocessor and its blinking was verified successfully.
 
 
 
